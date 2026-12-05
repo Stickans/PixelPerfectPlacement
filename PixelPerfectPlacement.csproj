@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Optional, not committed: set <BloonsTD6> here if the game isn't in the default Steam folder. See README. -->
+    <Import Project="Local.props" Condition="Exists('Local.props')" />
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <RootNamespace>PixelPerfectPlacement</RootNamespace>
+        <AssemblyName>PixelPerfectPlacement</AssemblyName>
+        <Configurations>Debug;Release</Configurations>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <LangVersion>latest</LangVersion>
+        <Optimize>true</Optimize>
+        <CheckEolTargetFramework>false</CheckEolTargetFramework>
+
+        <!-- No debug info or local folder paths inside the published dll -->
+        <DebugType>none</DebugType>
+        <DebugSymbols>false</DebugSymbols>
+        <Deterministic>true</Deterministic>
+        <PathMap>$(MSBuildProjectDirectory)=/src/</PathMap>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+        <!-- Not needed for this mod; keeps the build free of extra NuGet tools. -->
+        <ModHelperSourceGenerators>false</ModHelperSourceGenerators>
+        <ModHelperMSBuildTasks>false</ModHelperMSBuildTasks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- The offline tests are their own project -->
+        <Compile Remove="Tests/**" />
+        <None Remove="Tests/**" />
+    </ItemGroup>
+
+    <Import Project="btd6.targets" />
+</Project>

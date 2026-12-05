@@ -1,0 +1,11 @@
+# Build output (contains local folder paths)
+bin/
+obj/
+
+# This PC's settings
+Local.props
+*.user
+launchSettings.json
+.vs/
+.idea/
+.vscode/

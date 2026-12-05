@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Offline tests for the snapping math: builds the mod's game-independent files against a fake world. -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <LangVersion>latest</LangVersion>
+        <DebugType>none</DebugType>
+        <Deterministic>true</Deterministic>
+    </PropertyGroup>
+    <ItemGroup>
+        <Compile Include="..\..\Geometry.cs" Link="Mod\Geometry.cs" />
+        <Compile Include="..\..\SnapSolver.cs" Link="Mod\SnapSolver.cs" />
+    </ItemGroup>
+</Project>
